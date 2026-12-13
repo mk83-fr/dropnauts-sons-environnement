@@ -1,10 +1,10 @@
 // Sons d'environnement réalistes — Dropnauts
 // Vent, pluie, orage, neige, faune, base, colonie, grottes, vaisseau, bataille lointaine, après la bataille, nuit.
-// Vrais enregistrements CC0 (voir LICENCES.md). Menu : touche F6.
+// Vrais enregistrements CC0 (voir LICENCES.md). Menu : touche F9.
 
-import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.0.0";
+import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.0.1";
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const CLE = "sons-environnement.reglages";
 const DEFAUT = { actif: true, volume: 1, reduireJeu: true, bataille: true, faune: true, meteo: true };
 const BATAILLE = ["fusil-1", "fusil-2", "fusil-3", "explosion-1", "explosion-2"];
@@ -128,13 +128,13 @@ export default async function setup() {
   panneau.style.cssText = "position:fixed;top:70px;right:20px;width:300px;z-index:100000;display:none;background:rgba(14,17,20,.96);border:1px solid #5a9a6a;color:#e6e2cf;font:13px 'Barlow Condensed','Arial Narrow',sans-serif;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.5)";
   document.body.appendChild(panneau);
   const ligne = (k, t) => `<label style="display:flex;gap:8px;margin:5px 0;cursor:pointer"><input type="checkbox" data-k="${k}" ${R[k] ? "checked" : ""}> ${t}</label>`;
-  const dessiner = () => { panneau.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:16px;color:#8fd0a0">SONS D'ENVIRONNEMENT</b><span style="opacity:.6">v${VERSION} · F6</span></div>
+  const dessiner = () => { panneau.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:8px"><b style="font-size:16px;color:#8fd0a0">SONS D'ENVIRONNEMENT</b><span style="opacity:.6">v${VERSION} · F9</span></div>
     ${ligne("actif", "Ambiances activées")}${ligne("reduireJeu", "Baisser l'ambiance d'origine du jeu")}${ligne("meteo", "Pluie, orage, tempête")}${ligne("faune", "Les animaux se taisent pendant les combats")}${ligne("bataille", "Bataille lointaine (combats hors de l'écran)")}
     <div style="margin:8px 0 2px">Volume : <b data-v>${Math.round(R.volume * 100)} %</b></div><input type="range" min="0" max="200" step="5" value="${Math.round(R.volume * 100)}" data-vol style="width:100%">`; };
   panneau.addEventListener("change", (e) => { const k = e.target.dataset.k; if (k) { R[k] = e.target.checked; sauver(); reduireAmbianceJeu(); } });
   panneau.addEventListener("input", (e) => { if (e.target.dataset.vol !== undefined) { R.volume = +e.target.value / 100; panneau.querySelector("[data-v]").textContent = e.target.value + " %"; sauver(); } });
   for (const t of ["keydown", "keyup", "wheel", "pointerdown", "mousedown"]) panneau.addEventListener(t, (e) => e.stopPropagation());
-  const touche = (e) => { if (e.key !== "F6" || e.repeat) return; e.preventDefault(); e.stopPropagation(); if (panneau.style.display === "none") { dessiner(); panneau.style.display = "block"; } else panneau.style.display = "none"; };
+  const touche = (e) => { if (e.key !== "F9" || e.repeat) return; e.preventDefault(); e.stopPropagation(); if (panneau.style.display === "none") { dessiner(); panneau.style.display = "block"; } else panneau.style.display = "none"; };
   window.addEventListener("keydown", touche, true);
 
   await trouverMoteur();
