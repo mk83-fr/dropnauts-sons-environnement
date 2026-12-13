@@ -2,10 +2,10 @@
 // Vent, pluie, orage, neige, faune, base, colonie, grottes, vaisseau, bataille lointaine, après la bataille, nuit.
 // Vrais enregistrements CC0 (voir LICENCES.md). Menu : touche F4 (commun avec les sons d'armes).
 
-import { inscrireMenuSons } from "./menu-sons.js?v=1.1.0";
-import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.1.0";
+import { inscrireMenuSons, ui } from "./menu-sons.js?v=1.1.1";
+import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.1.1";
 
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 const CLE = "sons-environnement.reglages";
 const DEFAUT = { actif: true, volume: 1, reduireJeu: true, bataille: true, faune: true, meteo: true };
 const BATAILLE = ["fusil-1", "fusil-2", "fusil-3", "explosion-1", "explosion-2"];
@@ -124,14 +124,20 @@ export default async function setup() {
     return true;
   }
 
-  // --- section dans le menu F4 commun (avec « Sons d'armes réalistes »)
-  const ligne = (k, t) => `<label style="display:flex;gap:8px;margin:5px 0;cursor:pointer"><input type="checkbox" data-k="${k}" ${R[k] ? "checked" : ""}> ${t}</label>`;
+  // --- onglet « Environnement » du menu F4 commun (style du jeu)
   function dessinerSection(el) {
-    el.innerHTML = `<div style="opacity:.65;margin-bottom:4px">Sons chargés : ${Object.keys(B).length}/${Object.keys(FICHIERS_AMBIANCE).length}</div>
-      ${ligne("actif", "Ambiances activées")}${ligne("reduireJeu", "Baisser l'ambiance d'origine du jeu")}${ligne("meteo", "Pluie, orage, tempête")}${ligne("faune", "Les animaux se taisent pendant les combats")}${ligne("bataille", "Bataille lointaine (combats hors de l'écran)")}
-      <div style="margin:8px 0 2px;display:flex;justify-content:space-between"><span>Volume des ambiances</span><b data-v>${Math.round(R.volume * 100)} %</b></div><input type="range" min="0" max="200" step="5" value="${Math.round(R.volume * 100)}" data-vol style="width:100%">`;
+    const L = (k, t, aide) => ui.inter("k", k, t, R[k], aide);
+    el.innerHTML = `${ui.info(`Sons d'environnement réalistes · v${VERSION} · ${Object.keys(B).length}/${Object.keys(FICHIERS_AMBIANCE).length} chargés`)}
+      ${L("actif", "Ambiances activées")}
+      ${L("reduireJeu", "Baisser l'ambiance d'origine du jeu", "Évite d'entendre deux vents ou deux pluies en même temps")}
+      ${ui.section("Ambiances")}
+      ${L("meteo", "Pluie, orage, tempête")}
+      ${L("faune", "Les animaux se taisent pendant les combats")}
+      ${L("bataille", "Bataille lointaine (combats hors de l'écran)")}
+      ${ui.section("Volume")}
+      ${ui.curseur("vol", "volume", "Volume des ambiances", R.volume * 100, 200)}`;
     el.addEventListener("change", (e) => { const k = e.target.dataset.k; if (k) { R[k] = e.target.checked; sauver(); reduireAmbianceJeu(); } });
-    el.addEventListener("input", (e) => { if (e.target.dataset.vol !== undefined) { R.volume = +e.target.value / 100; el.querySelector("[data-v]").textContent = e.target.value + " %"; sauver(); } });
+    el.addEventListener("input", (e) => { if (e.target.dataset.vol !== undefined) { R.volume = +e.target.value / 100; el.querySelector('[data-v="volume"]').textContent = e.target.value + " %"; sauver(); } });
   }
   const retirerMenu = inscrireMenuSons({ id: "environnement", version: VERSION, dessiner: dessinerSection });
 

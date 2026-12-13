@@ -1,7 +1,7 @@
 {
   "id": "mickael.environnement",
   "name": "Sons d'environnement réalistes",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Vent, pluie, orage, neige, oiseaux et grillons, base, colonie, grottes, vaisseau, bataille lointaine et après-combat : vrais enregistrements qui suivent le terrain, la météo et les combats. Menu F4 (commun avec Sons d’armes réalistes). Nécessite « Autoriser le code ».",
   "author": "Mickael",
   "script": "lanceur.js"
