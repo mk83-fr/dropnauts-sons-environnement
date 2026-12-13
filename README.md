@@ -5,7 +5,7 @@ Ajoute des ambiances sonores réalistes, enregistrées pour de vrai, qui suivent
 ## Installation
 Dans le jeu : Mods, ajouter l'adresse
 `https://mk83-fr.github.io/dropnauts-sons-environnement/mod.json`
-puis activer « Autoriser le code ». Menu : touche **F9**.
+puis activer « Autoriser le code ». Menu : touche **F4**, commun avec le mod « Sons d'armes réalistes » (si l'un des deux n'est pas installé, sa partie est grisée).
 
 ## Ambiances
 - **Vent** selon le terrain : plaine, montagne et canyon (grave et puissant), forêt (feuillage), neige (glacial et étouffé), désert et terrain dégagé.
@@ -18,7 +18,7 @@ puis activer « Autoriser le code ». Menu : touche **F9**.
 - **Après la bataille** : feux qui crépitent pendant environ 45 secondes après un combat intense.
 - **Nuit** : grillons, vent plus présent, chiens très loin.
 
-Les ambiances passent par le volume « Ambiance » du jeu. Par défaut, l'ambiance d'origine du jeu est baissée pour éviter les doublons (case dans F9).
+Les ambiances passent par le volume « Ambiance » du jeu. Par défaut, l'ambiance d'origine du jeu est baissée pour éviter les doublons (case dans F4).
 
 Fonctionne seul ou avec le mod « Sons d'armes réalistes ».
 
