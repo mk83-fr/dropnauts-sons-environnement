@@ -1,5 +1,5 @@
 // Version du mod : changer ce numéro force le navigateur à recharger environnement.js.
-const VERSION = "1.1.1";
+const VERSION = "1.2.0";
 
 export default async function setup(api) {
   const mod = await import(new URL("./environnement.js?v=" + VERSION, import.meta.url).href);

@@ -1,11 +1,12 @@
+import { $t } from "./langue.js?v=1.2.0";
 // Sons d'environnement réalistes — Dropnauts
 // Vent, pluie, orage, neige, faune, base, colonie, grottes, vaisseau, bataille lointaine, après la bataille, nuit.
 // Vrais enregistrements CC0 (voir LICENCES.md). Menu : touche F4 (commun avec les sons d'armes).
 
-import { inscrireMenuSons, ui } from "./menu-sons.js?v=1.1.1";
+import { inscrireMenuSons, ui } from "./menu-sons.js?v=1.2.0";
 import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.1.1";
 
-const VERSION = "1.1.1";
+const VERSION = "1.2.0";
 const CLE = "sons-environnement.reglages";
 const DEFAUT = { actif: true, volume: 1, reduireJeu: true, bataille: true, faune: true, meteo: true };
 const BATAILLE = ["fusil-1", "fusil-2", "fusil-3", "explosion-1", "explosion-2"];
@@ -127,15 +128,15 @@ export default async function setup() {
   // --- onglet « Environnement » du menu F4 commun (style du jeu)
   function dessinerSection(el) {
     const L = (k, t, aide) => ui.inter("k", k, t, R[k], aide);
-    el.innerHTML = `${ui.info(`Sons d'environnement réalistes · v${VERSION} · ${Object.keys(B).length}/${Object.keys(FICHIERS_AMBIANCE).length} chargés`)}
-      ${L("actif", "Ambiances activées")}
-      ${L("reduireJeu", "Baisser l'ambiance d'origine du jeu", "Évite d'entendre deux vents ou deux pluies en même temps")}
-      ${ui.section("Ambiances")}
-      ${L("meteo", "Pluie, orage, tempête")}
-      ${L("faune", "Les animaux se taisent pendant les combats")}
-      ${L("bataille", "Bataille lointaine (combats hors de l'écran)")}
+    el.innerHTML = `${ui.info(`${$t("Sons d'environnement réalistes")} · v${VERSION} · ${Object.keys(B).length}/${Object.keys(FICHIERS_AMBIANCE).length}${$t(" chargés")}`)}
+      ${L("actif", $t("Ambiances activées"))}
+      ${L("reduireJeu", $t("Baisser l'ambiance d'origine du jeu"), $t("Évite d'entendre deux vents ou deux pluies en même temps"))}
+      ${ui.section($t("Ambiances"))}
+      ${L("meteo", $t("Pluie, orage, tempête"))}
+      ${L("faune", $t("Les animaux se taisent pendant les combats"))}
+      ${L("bataille", $t("Bataille lointaine (combats hors de l'écran)"))}
       ${ui.section("Volume")}
-      ${ui.curseur("vol", "volume", "Volume des ambiances", R.volume * 100, 200)}`;
+      ${ui.curseur("vol", "volume", $t("Volume des ambiances"), R.volume * 100, 200)}`;
     el.addEventListener("change", (e) => { const k = e.target.dataset.k; if (k) { R[k] = e.target.checked; sauver(); reduireAmbianceJeu(); } });
     el.addEventListener("input", (e) => { if (e.target.dataset.vol !== undefined) { R.volume = +e.target.value / 100; el.querySelector('[data-v="volume"]').textContent = e.target.value + " %"; sauver(); } });
   }

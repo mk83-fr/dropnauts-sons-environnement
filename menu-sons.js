@@ -1,11 +1,12 @@
+import { $t } from "./langue.js?v=1.2.0";
 // Menu F4 commun aux mods « Sons d'armes réalistes » et « Sons d'environnement réalistes ».
 // Même fichier dans les deux mods : le premier chargé crée le menu, l'autre y ajoute son onglet.
 // Utilise les composants d'interface du jeu (ui-panel, ui-tabs, ui-toggle, ui-slider…) : même apparence que les menus du jeu.
 // Un onglet dont le mod n'est pas installé est grisé, avec le lien pour l'ajouter.
 
 const CONNUS = [
-  { id: "armes", onglet: "Armes", nom: "Sons d'armes réalistes", lien: "https://mk83-fr.github.io/dropnauts-sons-armes-realistes/mod.json" },
-  { id: "environnement", onglet: "Environnement", nom: "Sons d'environnement réalistes", lien: "https://mk83-fr.github.io/dropnauts-sons-environnement/mod.json" },
+  { id: "armes", onglet: $t("Armes"), nom: $t("Sons d'armes réalistes"), lien: "https://mk83-fr.github.io/dropnauts-sons-armes-realistes/mod.json" },
+  { id: "environnement", onglet: $t("Environnement"), nom: $t("Sons d'environnement réalistes"), lien: "https://mk83-fr.github.io/dropnauts-sons-environnement/mod.json" },
 ];
 const CLE_ONGLET = "menu-sons.onglet";
 
@@ -48,16 +49,16 @@ function creerMenu() {
   function dessiner() {
     if (!actif || !CONNUS.some((c) => c.id === actif)) actif = (CONNUS.find((c) => sections.has(c.id)) || CONNUS[0]).id;
     const c = CONNUS.find((x) => x.id === actif), s = sections.get(actif);
-    panneau.innerHTML = `<header class="ui-panel__head"><h3 class="ui-panel__title">Sons réalistes</h3><span class="ui-kbd" style="margin-left:auto">F4</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-fermer title="Fermer (F4)" style="margin-left:4px">✕</button></header>
-      <nav class="ui-tabs" role="tablist">${CONNUS.map((x) => `<button type="button" class="ui-tab${x.id === actif ? " is-active" : ""}" role="tab" data-onglet="${x.id}"${sections.has(x.id) ? "" : ` style="opacity:.5" title="Mod non installé"`}><span>${x.onglet}</span></button>`).join("")}</nav>`;
+    panneau.innerHTML = `<header class="ui-panel__head"><h3 class="ui-panel__title">${$t("Sons réalistes")}</h3><span class="ui-kbd" style="margin-left:auto">F4</span><button type="button" class="ui-btn ui-btn--ghost ui-btn--sm ui-btn--icon" data-fermer title="${$t("Fermer (F4)")}" style="margin-left:4px">✕</button></header>
+      <nav class="ui-tabs" role="tablist">${CONNUS.map((x) => `<button type="button" class="ui-tab${x.id === actif ? " is-active" : ""}" role="tab" data-onglet="${x.id}"${sections.has(x.id) ? "" : ` style="opacity:.5" title="${$t("Mod non installé")}"`}><span>${x.onglet}</span></button>`).join("")}</nav>`;
     panneau.appendChild(st);
     const corps = document.createElement("div"); corps.className = "ui-panel__body"; panneau.appendChild(corps);
     if (!s) {
-      corps.innerHTML = `<div style="opacity:.5;filter:grayscale(1)"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><b class="ui-strong">${c.nom}</b><span class="ui-tag ui-tag--muted">non installé</span></div>
-        <div class="ui-muted">Ce mod n'est pas installé. Pour l'ajouter, colle ce lien dans le menu Mods du jeu :</div>
+      corps.innerHTML = `<div style="opacity:.5;filter:grayscale(1)"><div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><b class="ui-strong">${c.nom}</b><span class="ui-tag ui-tag--muted">${$t("non installé")}</span></div>
+        <div class="ui-muted">${$t("Ce mod n'est pas installé. Pour l'ajouter, colle ce lien dans le menu Mods du jeu :")}</div>
         <code style="display:block;margin-top:6px;font-size:11px;word-break:break-all;user-select:all">${c.lien}</code></div>`;
     } else {
-      try { s.dessiner(corps, dessiner); } catch (e) { corps.textContent = "Erreur : " + e.message; }
+      try { s.dessiner(corps, dessiner); } catch (e) { corps.textContent = $t("Erreur : ") + e.message; }
       if (s.pied) { const pied = document.createElement("footer"); pied.className = "ui-panel__foot"; panneau.appendChild(pied); try { s.pied(pied, dessiner); } catch (_) {} }
     }
   }
