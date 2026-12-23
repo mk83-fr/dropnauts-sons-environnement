@@ -23,3 +23,15 @@ Les ambiances passent par le volume « Ambiance » du jeu. Par défaut, l'ambian
 Fonctionne seul ou avec le mod « Sons d'armes réalistes ».
 
 Provenance et licences des sons : voir `LICENCES.md`.
+
+## 1.2.0
+
+**English**
+
+- Full English version: menus, messages and descriptions. The mod follows the game's language: French if the game is in French, English otherwise.
+- No gameplay changes.
+
+**Français**
+
+- Version anglaise complète : menus, messages et descriptions. Le mod suit la langue du jeu : français si le jeu est en français, anglais sinon.
+- Aucun changement de jeu.
