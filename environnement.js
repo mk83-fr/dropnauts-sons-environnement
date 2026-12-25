@@ -1,12 +1,13 @@
-import { $t } from "./langue.js?v=1.2.0";
+import { adresse } from "./adresse.js?v=1.2.1";
+import { $t } from "./langue.js?v=1.2.1";
 // Sons d'environnement réalistes — Dropnauts
 // Vent, pluie, orage, neige, faune, base, colonie, grottes, vaisseau, bataille lointaine, après la bataille, nuit.
 // Vrais enregistrements CC0 (voir LICENCES.md). Menu : touche F4 (commun avec les sons d'armes).
 
-import { inscrireMenuSons, ui } from "./menu-sons.js?v=1.2.0";
+import { inscrireMenuSons, ui } from "./menu-sons.js?v=1.2.1";
 import { creerAmbiance, FICHIERS_AMBIANCE } from "./ambiance.js?v=1.1.1";
 
-const VERSION = "1.2.0";
+const VERSION = "1.2.1";
 const CLE = "sons-environnement.reglages";
 const DEFAUT = { actif: true, volume: 1, reduireJeu: true, bataille: true, faune: true, meteo: true };
 const BATAILLE = ["fusil-1", "fusil-2", "fusil-3", "explosion-1", "explosion-2"];
@@ -20,14 +21,13 @@ export default async function setup() {
 
   // --- moteur du jeu : mélange audio (bus « ambiance »), position de la caméra, bâtiments
   async function trouverMoteur() {
-    const urls = performance.getEntriesByType("resource").map((e) => e.name);
     try {
-      const u = urls.find((n) => /\/assets\/boot-[^/?#]+\.js$/.test(n));
+      const u = await adresse("boot");
       if (u) { const X = await import(u); for (const v of Object.values(X)) {
         if (v && typeof v === "object" && !M.mix && "muffle" in v && "bus" in v && v.bus?.ambient) M.mix = v;
         else if (v && typeof v === "object" && !M.ecoute && "range" in v && "yaw" in v && "space" in v && "x" in v && "z" in v) M.ecoute = v;
       } }
-      const ug = urls.find((n) => /\/assets\/garrison-occupy-[^/?#]+\.js$/.test(n));
+      const ug = await adresse("garrison-occupy").catch(() => null);
       if (ug) { const G = await import(ug); if (typeof G.buildings === "function") M.batiments = G.buildings; }
     } catch (_) {}
   }

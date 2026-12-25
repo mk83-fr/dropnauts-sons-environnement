@@ -1,4 +1,4 @@
-import { $t } from "./langue.js?v=1.2.0";
+import { $t } from "./langue.js?v=1.2.1";
 // Menu F4 commun aux mods « Sons d'armes réalistes » et « Sons d'environnement réalistes ».
 // Même fichier dans les deux mods : le premier chargé crée le menu, l'autre y ajoute son onglet.
 // Utilise les composants d'interface du jeu (ui-panel, ui-tabs, ui-toggle, ui-slider…) : même apparence que les menus du jeu.

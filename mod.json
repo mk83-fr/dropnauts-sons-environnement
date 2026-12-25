@@ -1,7 +1,7 @@
 {
   "id": "mickael.environnement",
   "name": "Sons d'environnement réalistes",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "EN: Wind, rain, thunder, snow, birds and crickets, base, colony, caves, ship, distant battle and aftermath: real recordings that follow the terrain, weather and fighting. F4 menu (shared with Realistic Weapon Sounds). In English or French, following the game's language. Needs “run code”. — FR : Vent, pluie, orage, neige, oiseaux et grillons, base, colonie, grottes, vaisseau, bataille lointaine et après-combat : vrais enregistrements qui suivent le terrain, la météo et les combats. Menu F4 (commun avec Sons d’armes réalistes). Nécessite « Autoriser le code ».",
   "author": "Mickael",
   "script": "lanceur.js"
